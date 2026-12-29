@@ -4,7 +4,7 @@
 <meta name="description" content="How far we are with the demo of our game about Georgian mythology.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Kolkhian Games: demo progress"><meta property="og:description" content="How far we are with the demo of our game about Georgian mythology.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-68578"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-2085"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e5202b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
@@ -107,7 +107,7 @@ article{scroll-margin-top:12px}article.hit{background:var(--now);box-shadow:0 0 
 <div class="head">
 <div class="goal"><div class="top"><b>First playable version</b><span id="pp"></span></div><div class="bar" role="img" id="pb"><i></i></div><p>Parts 1 to 3: movement feels good, and a khanjali fight with one test enemy is fun. Whole time, a guess: 9 to 18 hours for Claude and 6 to 13 hours for us.</p></div>
 <div class="goal"><div class="top"><b>Full demo</b><span id="dp"></span></div><div class="bar" role="img" id="db"><i></i></div><p>All 9 parts: 30 to 60 minutes of play in the mountain valley. Whole time, a guess: 55 to 115 hours for Claude and 30 to 60 hours for us.</p></div>
-<div class="next"><div><h3>Working on now</h3><ul id="doing"></ul></div><div><h3>We decide next</h3><ul id="you"></ul></div></div>
+<div class="next"><div><h3>Working on now</h3><ul id="doing"></ul></div><div><h3>Our turn</h3><ul id="you"></ul></div></div>
 </div></header>
 <main>
 <section><h2>To the first playable version</h2><p>These three parts come first. Click the name of a part to read more about it.</p><div id="a"></div></section>
@@ -128,15 +128,16 @@ ai:[1,2],you:[.5,.5],goal:"An empty test level runs as a game file on the main P
 ["Install Unreal 5.9 and stay on that version","done",""],
 ["Make the Unreal project and connect Claude to it","done",""],
 ["Bring one simple body with its own skeleton from Blender to Unreal","done",""],
-["Test the speed (FPS) on the RTX 4060","",""],
-["Make the first game file you can open","doing","","pc"],
+["Test the speed (FPS) on the RTX 4060","done","About 60 FPS on High and 40 on Epic, in a 100 x 100 m level with rocks and grass"],
+["Make the first game file you can open","done",""],
 ]},
 {name:"Movement",more:[["How it should feel", "Close to Crimson Desert: grounded, but quick to start, stop and turn. On stairs he moves like on a smooth ramp."], ["How we make it", "We start from Unreal's normal template and free Mixamo animations. Epic's own movement animations can't be used with AI."], ["What can be hard", "Making the animations flow into each other. We have to play it and say what feels wrong."]],
 ai:[4,8],you:[3,6],goal:"All of it feels good to us.",steps:[
-["Walking and sprint","",""],
-["Stops and turns","",""],
-["Jumps","",""],
-["Stairs","",""],
+["Play the first movement version and say what feels wrong","you","","pc"],
+["Walking and sprint","","First version is ready to play"],
+["Stops and turns","","First version is ready to play"],
+["Jumps","","First version is ready to play"],
+["Stairs","","First version is ready to play"],
 ]},
 {name:"One good fight",more:[["Keys", "Left mouse tap is a light hit and hold is a heavy hit. Right mouse blocks, and a well-timed block is a perfect block. Left Alt dodges."], ["How it should feel", "Quick khanjali slashes, with close stabs to finish an enemy."], ["How we make it", "We start from the fighting template that comes with Unreal. The enemy is a plain body for testing, not a creature from the game."], ["What can be hard", "We found no free khanjali animations. We start with Mixamo and change or make the rest."]],
 ai:[4,8],you:[3,6],goal:"A khanjali fight with one plain test enemy is fun for 5 minutes.",steps:[
@@ -184,6 +185,7 @@ ai:[5,10],you:[4,8],goal:"A friend plays from the menu to the end without help."
 ];
 // Newest first. Add a line when a step is done.
 const LOG=[
+["December 29, 2026","Part 1 is finished: the first game file opens on the main PC, and the FPS is measured."],
 ["December 29, 2026","A test body made in Blender walks in Unreal, with the right size and bones."],
 ["December 29, 2026","The new Unreal project is made, and Claude is connected to it."],
 ["December 29, 2026","Unreal 5.9 is installed on the main PC."],
@@ -205,7 +207,7 @@ $("date").textContent="Last updated "+UPDATED;
 const all=PARTS.flatMap(p=>p.steps),list=st=>all.filter(s=>s[1]==st).map(s=>`<li>${LINKS[s[3]]?`<a href="${LINKS[s[3]]}" target="_blank" rel="noopener">${s[0]}</a>`:s[0]}</li>`).join("")||"<li>Nothing right now</li>";
 $("doing").innerHTML=list("doing");$("you").innerHTML=list("you");
 const icon={done:'<circle cx="11" cy="11" r="9"/><path d="M6.5 11.5l3 3 6-7"/>',doing:'<circle cx="11" cy="11" r="9"/><path d="M11 2a9 9 0 0 1 0 18z" fill="currentColor"/>',you:'<circle cx="11" cy="11" r="9"/><path d="M11 6v6M11 15v1.5"/>',"":'<circle cx="11" cy="11" r="9"/>'};
-const word={done:"Done",doing:"Working on it now",you:"We decide next","":"Not started"};
+const word={done:"Done",doing:"Working on it now",you:"Our turn","":"Not started"};
 const row=(p,i)=>`<article id="part-${i+1}"><div><div class="top"><div class="name">${medal(i)}<h3><button type="button" aria-expanded="false" aria-controls="more-${i+1}">${i+1}. ${p.name}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></h3></div><span>${pct(share(p))}%</span></div><div class="bar"><i style="width:${pct(share(p))}%"></i></div><p>Finished when: ${p.goal}</p>${p.first?`<p>We decide first: ${p.first}.</p>`:""}</div><ul>${p.steps.map(([t,s,n,k])=>{const red=s=="doing"||s=="you",tag=red&&LINKS[k]?"a":"div";
 return `<li><${tag} class="s ${s}"${tag=="a"?` href="${LINKS[k]}" target="_blank" rel="noopener"`:""}><svg viewBox="0 0 22 22" role="img" aria-label="${word[s]}" style="color:var(--hot)">${icon[s]}</svg><div>${t}${red?` <strong>${word[s]}</strong>`:""}${n?`<em>${n}</em>`:""}</div>${tag=="a"?'<b aria-hidden="true">&rsaquo;</b>':""}</${tag}></li>`}).join("")}</ul><div class="more" id="more-${i+1}" hidden><dl><div><dt>Time (a guess)</dt><dd>Claude works about ${hrs(p.ai)}.<br>We play, test and decide for about ${hrs(p.you)}.</dd></div>${p.more.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div></article>`;
 // One medallion per part, in the same order as PARTS
