@@ -4,7 +4,7 @@
 <meta name="description" content="How far we are with the demo of our game about Georgian mythology.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Kolkhian Games: demo progress"><meta property="og:description" content="How far we are with the demo of our game about Georgian mythology.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-97279"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-81463"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e5202b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
@@ -67,6 +67,8 @@ article{scroll-margin-top:12px}article.hit{background:var(--now);box-shadow:0 0 
 .name svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}article:hover .name svg{transform:rotate(-12deg) scale(1.15)}
 .s{transition:transform .2s}.s:hover{transform:translateX(5px)}
 }
+/* Wide screens: show the whole mountain, and let the land go on at both sides */
+@media(min-width:1125px){header{overflow:clip}.scene{--h:clamp(600px,62vh,min(52vw,1000px));height:var(--h);width:calc(var(--h)*1.875);margin:0 0 0 calc(50% - var(--h)*.9375);overflow:visible}}
 @media(max-width:640px){.title{position:static;background:#080304;padding-bottom:0}.scene{height:340px}header{display:flex;flex-direction:column}.title{order:-1}article,#log li{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header>
@@ -81,21 +83,23 @@ article{scroll-margin-top:12px}article.hit{background:var(--now);box-shadow:0 0 
 <pattern id="fr" width="150" height="64" patternUnits="userSpaceOnUse"><g fill="#f0382f" color="#f0382f" style="--cut:#0b0708"><path d="M0 2h150v2H0zM0 60h150v2H0z"/><use href="#beast" transform="translate(16 12) scale(.66)"/><use href="#borj" transform="translate(125 32) scale(.22)"/></g></pattern>
 </defs></svg>
 <svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A path with 9 stops climbs a snowy mountain. The lit part shows how far the demo is.">
-<rect width="1200" height="640" fill="url(#sky)"/>
+<rect x="-1400" width="4000" height="640" fill="url(#sky)"/>
 <g class="ly" data-d="3"><circle cx="720" cy="185" r="96" fill="#c80f1a" opacity=".35"/><g id="sun" transform="translate(720 185) scale(1.75)" color="#ff3b33"><circle r="84" fill="transparent"/><g id="spin"><use href="#borj"/></g></g></g><g id="embers" fill="#ff5a3c"></g>
-<g class="ly" data-d="6"><path d="M-40 410L0 400C60 380 90 330 150 300C190 320 210 350 260 340C310 300 340 280 380 262C420 300 460 330 520 350L700 400L860 330C900 300 930 270 975 250C1020 290 1050 320 1090 316C1130 300 1160 280 1200 268L1240 262V640H-40z" fill="#8a0d17"/>
-<path d="M150 300C190 320 175 350 210 380C160 370 170 340 150 300zM380 262C420 300 440 330 520 350C450 350 400 320 380 262zM975 250C1020 290 1040 316 1090 316C1030 340 990 300 975 250z" fill="#5c0810"/>
+<g class="ly" data-d="6"><g id="far"><path d="M-40 410L0 400C60 380 90 330 150 300C190 320 210 350 260 340C310 300 340 280 380 262C420 300 460 330 520 350L700 400L860 330C900 300 930 270 975 250C1020 290 1050 320 1090 316C1130 300 1160 280 1200 268L1240 262V640H-40z" fill="#8a0d17"/>
+<path d="M150 300C190 320 175 350 210 380C160 370 170 340 150 300zM380 262C420 300 440 330 520 350C450 350 400 320 380 262zM975 250C1020 290 1040 316 1090 316C1030 340 990 300 975 250z" fill="#5c0810"/></g><use href="#far" transform="translate(-78 0) scale(-1 1)"/><use href="#far" transform="translate(2478 0) scale(-1 1)"/>
 </g><g class="ly" data-d="10"><path d="M120 640C260 560 330 500 430 452C500 412 540 350 600 300C640 262 680 222 720 178C748 214 780 250 812 296C860 350 900 372 950 430C1010 490 1080 560 1190 640z" fill="url(#face)"/>
 <path d="M720 178C748 214 780 250 812 296C860 350 900 372 950 430C1010 490 1080 560 1190 640H880C800 560 850 500 790 430C750 380 770 300 720 178z" fill="#000" opacity=".6"/>
 <path d="M720 178C748 214 780 250 812 296C826 312 838 324 850 336L818 330L806 358L778 326L756 372L728 330L700 366L682 332L644 372L640 330L588 346L572 326C640 262 680 222 720 178z" fill="url(#snow)"/>
 <path d="M720 178C748 214 780 250 812 296C826 312 838 324 850 336L818 330L806 358L778 326L756 372L745 340C742 290 738 230 720 178z" fill="#7d5f60" opacity=".7"/>
-</g><g class="ly" data-d="12"><path d="M-40 534L0 520C120 470 220 500 330 530C440 556 520 590 640 596C800 600 900 560 1010 530C1080 510 1150 500 1200 490L1240 484V640H-40z" fill="#100708"/>
+</g><g class="ly" data-d="12"><path id="land" d="M-40 534L0 520C120 470 220 500 330 530C440 556 520 590 640 596C800 600 900 560 1010 530C1080 510 1150 500 1200 490L1240 484V640H-40z" fill="#100708"/><use href="#land" transform="translate(-78 0) scale(-1 1)"/><use href="#land" transform="translate(2478 0) scale(-1 1)"/>
+<use href="#tower" transform="translate(-300 506) scale(1.05)"/><use href="#house" transform="translate(-236 514)"/><use href="#tower" transform="translate(-560 556) scale(.8)"/>
+<use href="#house" transform="translate(1372 508)"/><use href="#tower" transform="translate(1440 524) scale(1.1)"/><use href="#tower" transform="translate(1700 584) scale(.85)"/><use href="#house" transform="translate(1760 594)"/>
 <use href="#tower" transform="translate(150 508) scale(.9)"/><use href="#house" transform="translate(208 516)"/><use href="#tower" transform="translate(292 530) scale(1.15)"/><use href="#house" transform="translate(346 542)"/><use href="#tower" transform="translate(396 556) scale(.85)"/>
 <use href="#tower" transform="translate(1040 528) scale(1.05)"/><use href="#house" transform="translate(1096 520)"/><use href="#tower" transform="translate(1148 512) scale(.8)"/>
 </g><g class="ly" data-d="10"><path id="trail" d="M470 606C580 618 760 606 850 572S900 500 760 488S560 470 590 428S806 418 800 382S650 352 676 312S748 262 720 186" fill="none" stroke="#fff3ea" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/>
 <path id="lit" fill="none" stroke="#ff2d32" stroke-width="9" stroke-linecap="round"/>
 <g id="stops"></g></g>
-<g class="ly" data-d="20"><path d="M-40 606L0 600C160 570 300 612 430 622C640 636 800 640 900 612C1000 590 1100 580 1200 590H1240V640H-40z" fill="#000"/>
+<g class="ly" data-d="20"><path id="near" d="M-40 606L0 600C160 570 300 612 430 622C640 636 800 640 900 612C1000 590 1100 580 1200 590H1240V640H-40z" fill="#000"/><use href="#near" transform="translate(-78 0) scale(-1 1)"/><use href="#near" transform="translate(2478 0) scale(-1 1)"/>
 </g><g class="ly" data-d="10"><path d="M846 366L872 360L940 362L950 384L968 452L900 420z" fill="#1c0e10"/><g transform="translate(874 292) scale(.78)" fill="#000"><g id="goat"><path d="M-6-14H98V92H-6z" fill="transparent"/><path d="M16 38C32 33 60 33 78 38C89 41 91 50 89 60L92 90H85L79 67C72 63 60 65 48 65L45 90H38L37 67L30 65L29 90H22L21 60C15 54 13 45 12 36L1 33V27L11 18L21 20z"/><path d="M15 19C16-6 46-10 52 14" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/></g></g></g>
 </svg>
 <div id="tip" role="status"></div>
@@ -224,7 +228,7 @@ $("stops").innerHTML=h}
 const look=x=>layers.forEach(l=>l.style.transform=`translate(${(-x*l.dataset.d).toFixed(1)}px,0)`);
 if(!calm){
 layers.forEach(l=>l.style.transform="translate(0px,0)");
-scene.addEventListener("pointermove",e=>{const b=scene.getBoundingClientRect();look((e.clientX-b.left)/b.width*2-1)});
+scene.addEventListener("pointermove",e=>{look(e.clientX/innerWidth*2-1)});
 scene.addEventListener("pointerleave",()=>look(0));
 const spin=$("spin").animate([{transform:"rotate(0deg)"},{transform:"rotate(360deg)"}],{duration:9000,iterations:Infinity});spin.pause(); // stands still until the mouse is on it
 $("sun").addEventListener("pointerenter",()=>spin.play());$("sun").addEventListener("pointerleave",()=>spin.pause());
