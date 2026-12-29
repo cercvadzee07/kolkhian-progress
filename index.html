@@ -4,7 +4,7 @@
 <meta name="description" content="How far we are with the demo of our game about Georgian mythology.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Kolkhian Games: demo progress"><meta property="og:description" content="How far we are with the demo of our game about Georgian mythology.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-30842"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-21959"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e5202b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
@@ -134,8 +134,8 @@ const NOW=[];
    open: the file on the main PC, only on the private page (build.py removes it). Never change an id: browsers remember what was checked. */
 const NEWS=[
 {id:"movement-4-video",part:2,date:"December 29, 2026",title:"Video of Movement-4",media:"media/movement-4.mp4",poster:"media/movement-4.jpg",alt:"Video of the test character: running, jumping, stairs, a low wall, climbing, a high fall and a low tunnel",
-text:"47 seconds, no sound: running, jumping, stairs, a low wall, climbing, a high fall and the low tunnel. On a thick block he now pulls himself up in front of it. Before, his body went inside the block. It was tested with a script, and now a person has to play it.",
-check:["Do his legs stay outside the block when he climbs?","Do walking, stopping, jumping and stairs feel good?","When he sprints near a wall, Space climbs the wall and does not do the long jump. Is that good?"]},
+text:"47 seconds, no sound: running, jumping, stairs, a low wall, climbing, a high fall and the low tunnel. On a thick block he now pulls himself up in front of it. Before, his body went inside the block. The play test says everything feels good, only the crouch walk is bad. Its fix comes right after the village test.",
+check:["Does anything else look wrong, apart from the crouch walk?"]},
 {id:"khanjali",part:3,date:"December 29, 2026",title:"The khanjali 3D model",media:"media/khanjali.jpg",alt:"Pictures of the khanjali and its sheath from several sides",
 text:"The dagger and its sheath are finished and approved. They open correctly in Unreal, but are not in the game yet.",check:[]},
 ];
@@ -154,12 +154,12 @@ ai:[1,2],you:[.5,.5],goal:"An empty test level runs as a game file on the main P
 ]},
 {name:"Movement",more:[["How it should feel", "Close to Crimson Desert: grounded, but quick to start, stop and turn. On stairs he moves like on a smooth ramp."], ["How we make it", "We start from Unreal's normal template and free Mixamo animations. Epic's own movement animations can't be used with AI."], ["What can be hard", "Making the animations flow into each other. We have to play it and say what feels wrong."]],
 ai:[4,8],you:[3,6],goal:"All of it feels good to us.",steps:[
-["Play Movement-4 and say what feels wrong","you","","pc","movement-4-video"],
-["Walking and sprint","","In Movement-4, waits for the play test"],
-["Stops and turns","","In Movement-4, waits for the play test"],
-["Jumps","","In Movement-4, waits for the play test"],
-["Stairs","","In Movement-4, waits for the play test"],
-["Climbing and going over low walls","","In Movement-4, waits for the play test"],
+["Walking and sprint","done",""],
+["Stops and turns","done",""],
+["Jumps","done",""],
+["Stairs","done",""],
+["Climbing and going over low walls","done","","","movement-4-video"],
+["Crouch walk","","It feels bad in Movement-4. The fix comes right after the village test"],
 ]},
 {name:"One good fight",more:[["Keys", "Left mouse tap is a light hit and hold is a heavy hit. Right mouse blocks, and a well-timed block is a perfect block. Left Alt dodges."], ["How it should feel", "Quick khanjali slashes, with close stabs to finish an enemy."], ["How we make it", "We start from the fighting template that comes with Unreal. The enemy is a plain body for testing, not a creature from the game."], ["What can be hard", "We found no free khanjali animations. We start with Mixamo and change or make the rest."]],
 ai:[4,8],you:[3,6],goal:"A khanjali fight with one plain test enemy is fun for 5 minutes.",steps:[
@@ -208,6 +208,7 @@ ai:[5,10],you:[4,8],goal:"A friend plays from the menu to the end without help."
 ];
 // Newest first. Add a line when a step is done.
 const LOG=[
+["December 29, 2026","Walking, sprint, stops, turns, jumps, stairs and climbing feel good in the play test of Movement-4."],
 ["December 29, 2026","The khanjali 3D model is made and approved. It is not in the game yet."],
 ["December 29, 2026","Part 1 is finished: the first game file opens on the main PC, and the FPS is measured."],
 ["December 29, 2026","A test body made in Blender walks in Unreal, with the right size and bones."],
