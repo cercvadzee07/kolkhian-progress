@@ -4,7 +4,7 @@
 <meta name="description" content="How far we are with the demo of our game about Georgian mythology.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Kolkhian Games: demo progress"><meta property="og:description" content="How far we are with the demo of our game about Georgian mythology.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-21959"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-96766"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e5202b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
@@ -58,6 +58,14 @@ mark{background:#e5202b;color:#fff;font-size:14px;font-weight:700;padding:2px 8p
 code{overflow-wrap:anywhere;font-size:14px;color:var(--soft)}
 .card label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;font-weight:700;cursor:pointer;width:max-content}.card input{width:22px;height:22px;accent-color:#e5202b;margin:0}
 #older{font:inherit;font-weight:700;color:var(--ink);background:#170c0e;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 18px;cursor:pointer}#older:hover{background:#5a121a}
+#who{display:block;font-weight:700;margin-top:14px}#who[hidden]{display:none}#who input,.poll textarea{font:inherit;color:var(--ink);background:#170c0e;border:1px solid #6b3a3d;border-radius:8px;padding:9px 12px;min-height:44px}#who input{margin-left:8px;width:200px}
+#voteerr:not(:empty){color:#ffb3ae;font-weight:700;margin-top:10px}.poll{padding:22px 0;border-top:1px solid var(--line)}.poll>p{color:var(--soft);margin-top:4px}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px;margin-top:16px}.option h4{font-size:19px;margin:12px 0 2px}.option p{color:var(--soft)}
+.pic{display:block;position:relative}.pic img{display:block;width:100%;height:auto;aspect-ratio:960/1090;border-radius:8px}.pic span{position:absolute;left:0;bottom:50.500%;background:#0b0708d9;color:#fff;font-size:14px;padding:3px 9px}.pic span+span{bottom:0;border-radius:0 0 0 8px}
+.poll button,.go{font:inherit;font-weight:700;color:#fff;background:#8a0d17;border:0;border-radius:8px;min-height:44px;padding:8px 22px;margin-top:10px;cursor:pointer}.poll button:hover,.go:hover{background:#b3131f}.poll button[aria-pressed=true]{background:#fff3ea;color:#5a0a11}.poll button:disabled{opacity:.6}.poll .quiet{background:none;color:var(--soft);text-decoration:underline;padding:8px 12px}
+.go{display:inline-block;text-decoration:none}.names{display:inline-block;margin:10px 0 0 12px}.poll .result:not(:empty){color:var(--ink);font-weight:700;margin-top:18px}
+.ideas li{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.ideas:not(:empty){margin-top:20px}.poll form{margin-top:20px;display:grid;gap:6px;justify-items:start;max-width:620px}.poll form label{font-weight:700}.poll textarea{width:100%;resize:vertical}.poll form button{margin-top:4px}
+.poll .credit{font-size:14px;margin-top:20px;max-width:none}
 .see{display:inline-block;margin:0 0 6px 40px;padding:4px 0}
 footer{border-top:1px solid var(--line);color:var(--soft)}footer p+p{margin-top:8px}
 .title{pointer-events:none}.fz{overflow:hidden}
@@ -118,6 +126,7 @@ article{scroll-margin-top:12px}article.hit{background:var(--now);box-shadow:0 0 
 <div class="next"><div><h3>Working on now</h3><ul id="doing"></ul></div><div><h3>Our turn</h3><ul id="you"></ul></div><div><h3>New to check</h3><ul id="tocheck"></ul></div></div>
 </div></header>
 <main>
+<section id="vote"><h2>Vote</h2><p id="votesay"></p><label id="who" hidden>Your name <input id="votename" maxlength="30" autocomplete="nickname"></label><p id="voteerr" role="alert"></p><div id="polls"></div></section>
 <section id="new"><h2>See what is new</h2><p>The newest is first. Look at it, then write what you find in our Discord. Each browser remembers its own marks, so the other person does not see yours.</p><div id="news"></div><button type="button" id="older" hidden>Show older</button></section>
 <section><h2>To the first playable version</h2><p>These three parts come first. Click the name of a part to read more about it.</p><div id="a"></div></section>
 <section><h2>To the full demo</h2><p>We build in this order. The next part starts only when the one before it works.</p><div id="b"></div></section>
@@ -129,6 +138,18 @@ article{scroll-margin-top:12px}article.hit{background:var(--now);box-shadow:0 0 
 const LINKS={};
 // Work that is not a step of a part, shown under "Working on now". Empty the list when it is finished.
 const NOW=[];
+/* VOTES, newest first. To ask something new, add a poll here and put its pictures in media/. Set open to false when it is decided.
+   Never change the id of a poll or an option: votes are saved with it. Votes and ideas are kept in Firebase (rules: website/firestore.rules).
+   Only a person who opened the private vote link can read or write them. */
+const VOTE={project:"",api:"https://firestore.googleapis.com/v1",site:"https://cercvadzee07.github.io/kolkhian-progress/",
+key:""};
+const POLLS=[
+{id:"georgian-look",open:true,title:"Which mood should our mountains have?",text:"The top pictures are real photos from Georgia. The bottom pictures are only references from Unreal, not our game.",options:[
+{id:"green-summer-day",name:"Green summer day",text:"Soft daylight, green slopes, flowers and rivers. Snow only on the peaks.",img:"media/g1-green-summer-day.jpg",top:"Real photo: Ushguli, Svaneti",bottom:"Unreal reference, not our game"},
+{id:"golden-evening",name:"Golden evening",text:"Low warm sun, soft haze, stone towers against the sky. Suggested by Claude.",img:"media/g2-golden-evening.jpg",top:"Real photo: Mestia, Svaneti",bottom:"Unreal reference, not our game"},
+{id:"storm-and-fog",name:"Storm and fog",text:"Dark clouds, fog between the trees, wet rock. Dangerous mountains.",img:"media/g3-storm-and-fog.jpg",top:"Real photo: Gergeti, Kazbegi",bottom:"Unreal reference, not our game"}],
+credit:`Photos from Wikimedia Commons, all cropped: 1 Arian Zwegers, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. 2 Dmytro Balkhovitin, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 3 Peter from Bern, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Unreal scenes from Fab, not our game: 1 "Ultimate Realistic Nature Pack" by Lixun Dai. 2 "Viking Village" by HKhalife. 3 "NEW WORLD 01" by Pierre Bleue.`},
+];
 /* NEW THINGS TO SEE, newest first. To add one, put its file in media/ and add a card here.
    media: .mp4 (H.264, with poster: a .jpg) or a .jpg. check: questions for the owners, leave empty if there is nothing to check.
    open: the file on the main PC, only on the private page (build.py removes it). Never change an id: browsers remember what was checked. */
@@ -230,7 +251,7 @@ const show=(n,num,bar)=>{$(num).textContent=n+"%";$(bar).firstChild.style.width=
 show(total(PARTS.slice(0,PLAYABLE)),"pp","pb");show(total(PARTS),"dp","db");
 $("date").textContent="Last updated "+UPDATED;
 const all=PARTS.flatMap(p=>p.steps),list=st=>all.filter(s=>s[1]==st).map(s=>`<li>${LINKS[s[3]]?`<a href="${LINKS[s[3]]}" target="_blank" rel="noopener">${s[0]}</a>`:s[0]}</li>`).join("")||"<li>Nothing right now</li>";
-$("doing").innerHTML=NOW.length?NOW.map(t=>`<li>${t}</li>`).join("")+(all.some(s=>s[1]=="doing")?list("doing"):""):list("doing");$("you").innerHTML=list("you");
+$("doing").innerHTML=NOW.length?NOW.map(t=>`<li>${t}</li>`).join("")+(all.some(s=>s[1]=="doing")?list("doing"):""):list("doing");const openVotes=POLLS.filter(p=>p.open);$("you").innerHTML=openVotes.map(p=>`<li><a href="#vote">Vote: ${p.title}</a></li>`).join("")+(openVotes.length&&!all.some(s=>s[1]=="you")?"":list("you"));
 const icon={done:'<circle cx="11" cy="11" r="9"/><path d="M6.5 11.5l3 3 6-7"/>',doing:'<circle cx="11" cy="11" r="9"/><path d="M11 2a9 9 0 0 1 0 18z" fill="currentColor"/>',you:'<circle cx="11" cy="11" r="9"/><path d="M11 6v6M11 15v1.5"/>',"":'<circle cx="11" cy="11" r="9"/>'};
 const word={done:"Done",doing:"Working on it now",you:"Our turn","":"Not started"};
 const isVideo=n=>/\.(mp4|webm)$/.test(n.media);
@@ -277,6 +298,39 @@ s.addEventListener("click",go);s.addEventListener("keydown",e=>{if(e.key=="Enter
 }
 const rows=PARTS.map(row);$("a").innerHTML=rows.slice(0,PLAYABLE).join("");$("b").innerHTML=rows.slice(PLAYABLE).join("");
 $("log").innerHTML=LOG.map(([d,t])=>`<li><span>${d}</span>${t}</li>`).join("");
+// Votes and ideas. The page works without them: strangers only see the pictures
+{const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),mem={},get=k=>{try{return localStorage.getItem(k)??mem[k]??""}catch{return mem[k]||""}},put=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,v)}catch{}};
+const site=!VOTE.key; // the private page can't reach the votes, so it links to the website
+const h=location.hash.match(/^#vote-([0-9a-f]{32})$/);
+if(site&&h){put("vote-key",h[1]);history.replaceState(null,"","#vote")}
+const key=site?get("vote-key"):"",ready=!!VOTE.project,team=site&&ready&&!!key;
+const me=()=>$("votename").value.trim(),slug=n=>n.toLowerCase().replace(/[\s/.]+/g,"-"),err=t=>$("voteerr").textContent=t;
+let items=[];
+$("votesay").innerHTML=!ready?"The vote opens soon. Until then, write your choice in our Discord.":!site?`<a class="go" href="${VOTE.site}#vote-${VOTE.key}" target="_blank" rel="noopener">Vote on the website</a>`:team?"No account needed: write your name and choose one. You can change your vote at any time. Everyone with the vote link sees all votes and ideas.":"To vote or write, open the vote link from our Discord once on this device. You do not need an account.";
+$("polls").innerHTML=POLLS.map(p=>`<div class="poll" id="poll-${p.id}"><h3>${p.title}</h3><p>${p.text}</p><div class="options">${p.options.map((o,i)=>`<div class="option"><a class="pic" href="${o.img}" target="_blank" rel="noopener"><img src="${o.img}" alt="${o.name}: a real photo above, an Unreal reference below" loading="lazy"><span>${o.top}</span><span>${o.bottom}</span></a><h4>${i+1}. ${o.name}</h4><p>${o.text}</p><div data-vote="${o.id}"></div></div>`).join("")}</div>
+<p class="result" role="status"></p><ul class="ideas"></ul>${team&&p.open?`<form><label for="idea-${p.id}">Add your own idea or a comment</label><textarea id="idea-${p.id}" maxlength="500" rows="2"></textarea><button type="submit">Add</button></form>`:""}<p class="credit">${p.credit}</p></div>`).join("");
+if(team){$("who").hidden=false;$("votename").value=get("vote-name");$("votename").addEventListener("input",()=>{put("vote-name",me());err("");draw()})}
+const url=id=>`${VOTE.api}/projects/${VOTE.project}/databases/(default)/documents/rooms/${key}/items${id?"/"+encodeURIComponent(id):""}`;
+const call=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw r.status;return r.json()};
+const said=e=>err(e===403?"This vote link does not work any more. Ask for the newest one.":"The votes did not load or save. Check the internet and try again.");
+const fill=(el,t)=>{if(el.was!==t){el.was=t;el.innerHTML=t}}; // redraw only what changed, so a press is never lost
+const draw=()=>POLLS.forEach(p=>{const box=$("poll-"+p.id),mine=slug(me()),of=items.filter(x=>x.poll==p.id),votes=of.filter(x=>x.choice),ideas=of.filter(x=>x.text).sort((a,b)=>a.at<b.at?-1:1);
+const btn=(id,name)=>{const v=votes.filter(x=>x.choice==id),on=v.some(x=>slug(x.name)==mine);return (team&&p.open?`<button type="button" data-choice="${esc(id)}" aria-pressed="${on}" aria-label="Vote for ${esc(name)}">${on?"Your vote":"Vote"}</button>`:"")+(v.length?`<span class="names">${v.length} ${v.length==1?"vote":"votes"}: ${v.map(x=>esc(x.name)).join(", ")}</span>`:"")};
+box.querySelectorAll("[data-vote]").forEach(d=>fill(d,btn(d.dataset.vote,p.options.find(o=>o.id==d.dataset.vote).name)));
+fill(box.querySelector(".ideas"),ideas.map(x=>`<li><div><b>${esc(x.name)}</b> ${esc(x.text)}</div><div>${btn(x.id,"this idea")}${team&&p.open&&slug(x.name)==mine?`<button type="button" class="quiet" data-delete="${esc(x.id)}">Delete</button>`:""}</div></li>`).join(""));
+const same=votes.length>1&&votes.every(x=>x.choice==votes[0].choice);
+box.querySelector(".result").textContent=same?`All ${votes.length} votes are for the same one: ${p.options.find(o=>o.id==votes[0].choice)?.name||ideas.find(x=>x.id==votes[0].choice)?.text||"an idea"}.`:""});
+const load=async()=>{let all=[],t="";do{const d=await call(url()+"?pageSize=300"+(t?"&pageToken="+encodeURIComponent(t):""));(d.documents||[]).forEach(x=>{const o={id:decodeURIComponent(x.name.split("/").pop())};for(const k in x.fields)o[k]=x.fields[k].stringValue||"";all.push(o)});t=d.nextPageToken}while(t);items=all;draw()};
+const save=async(id,o)=>{const f={};for(const k in o)f[k]={stringValue:o[k]};await call(url(id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:f})})};
+const act=async(b,fn)=>{if(!me()){err("Write your name first.");$("votename").focus();return false}put("vote-name",me());b.disabled=true;err("");try{await fn();await load();return true}catch(e){said(e);return false}finally{b.disabled=false}};
+draw();
+if(team){load().catch(said);
+$("polls").addEventListener("click",e=>{const b=e.target.closest("button[data-choice],button[data-delete]");if(!b)return;const p=b.closest(".poll").id.slice(5);
+act(b,()=>b.dataset.delete?call(url(b.dataset.delete),{method:"DELETE"}):save(`v.${p}.${slug(me())}`,{poll:p,name:me(),choice:b.dataset.choice,at:new Date().toISOString()}))});
+$("polls").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,t=f.querySelector("textarea"),p=f.closest(".poll").id.slice(5);if(!t.value.trim())return;
+if(await act(f.querySelector("button"),()=>save(`i.${p}.${Date.now().toString(36)}${Math.random().toString(36).slice(2,8)}`,{poll:p,name:me(),text:t.value.trim(),at:new Date().toISOString()})))t.value=""});
+setInterval(()=>{if(!document.hidden)load().catch(()=>{})},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load().catch(()=>{})})}
+if(h||location.hash=="#vote")$("vote").scrollIntoView()}
 // See what is new. What was seen and checked stays in this browser only
 {const get=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const old=get("progress-seen"),SHOW=3;let checked=get("progress-checked");
