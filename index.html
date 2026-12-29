@@ -4,7 +4,7 @@
 <meta name="description" content="How far we are with the demo of our game about Georgian mythology.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Kolkhian Games: demo progress"><meta property="og:description" content="How far we are with the demo of our game about Georgian mythology.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-96766"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-16851"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e5202b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
@@ -150,15 +150,21 @@ const POLLS=[
 {id:"storm-and-fog",name:"Storm and fog",text:"Dark clouds, fog between the trees, wet rock. Dangerous mountains.",img:"media/g3-storm-and-fog.jpg",top:"Real photo: Gergeti, Kazbegi",bottom:"Unreal reference, not our game"}],
 credit:`Photos from Wikimedia Commons, all cropped: 1 Arian Zwegers, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. 2 Dmytro Balkhovitin, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 3 Peter from Bern, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Unreal scenes from Fab, not our game: 1 "Ultimate Realistic Nature Pack" by Lixun Dai. 2 "Viking Village" by HKhalife. 3 "NEW WORLD 01" by Pierre Bleue.`},
 ];
-/* NEW THINGS TO SEE, newest first. To add one, put its file in media/ and add a card here.
+/* NEW THINGS TO SEE, newest first. To add one, put its file in media/ and add a card here (a card also works without media).
    media: .mp4 (H.264, with poster: a .jpg) or a .jpg. check: questions for the owners, leave empty if there is nothing to check.
    open: the file on the main PC, only on the private page (build.py removes it). Never change an id: browsers remember what was checked. */
 const NEWS=[
+{id:"fight-1",part:3,date:"December 29, 2026",title:"Fight-1: the first khanjali fight",
+text:"A fight against one plain test enemy. He blocks, hits back and can kill you. Left mouse: tap for a quick hit, hold for a strong hit. Right mouse: block, and just before his hit it is a perfect block. Left Alt: dodge. F: kick, when he blocks. R: start again. When he turns red, dodge, because a block does not help. The finishing move, axe, bow and healing are not in it.",
+check:["Do the hits, the block and the dodge feel good?","Is the enemy too easy or too hard?","Do the sounds fit?"]},
+{id:"movement-7",part:2,date:"December 29, 2026",title:"Movement-7: slower and heavier",
+text:"He moves slower and heavier, and stands in a new pose when he crouches. The young blacksmith is the player for now. He is only a stand-in, not our main character. Play this one before Fight-1.",
+check:["Are the walk and sprint heavy enough, or now too slow?","Do the crouch pose and crouch walk look right?"]},
 {id:"movement-4-video",part:2,date:"December 29, 2026",title:"Video of Movement-4",media:"media/movement-4.mp4",poster:"media/movement-4.jpg",alt:"Video of the test character: running, jumping, stairs, a low wall, climbing, a high fall and a low tunnel",
-text:"47 seconds, no sound: running, jumping, stairs, a low wall, climbing, a high fall and the low tunnel. On a thick block he now pulls himself up in front of it. Before, his body went inside the block. The play test says everything feels good, only the crouch walk is bad. Its fix comes right after the village test.",
+text:"47 seconds, no sound: running, jumping, stairs, a low wall, climbing, a high fall and the low tunnel. On a thick block he now pulls himself up in front of it. Before, his body went inside the block. The play test says everything feels good, only the crouch walk is bad. Movement-7 has a new one.",
 check:["Does anything else look wrong, apart from the crouch walk?"]},
 {id:"khanjali",part:3,date:"December 29, 2026",title:"The khanjali 3D model",media:"media/khanjali.jpg",alt:"Pictures of the khanjali and its sheath from several sides",
-text:"The dagger and its sheath are finished and approved. They open correctly in Unreal, but are not in the game yet.",check:[]},
+text:"The dagger and its sheath are finished and approved. The dagger is now in the first fight, Fight-1.",check:[]},
 ];
 
 const UPDATED="December 29, 2026";
@@ -173,24 +179,24 @@ ai:[1,2],you:[.5,.5],goal:"An empty test level runs as a game file on the main P
 ["Test the speed (FPS) on the RTX 4060","done","About 60 FPS on High and 40 on Epic, in a 100 x 100 m level with rocks and grass"],
 ["Make the first game file you can open","done",""],
 ]},
-{name:"Movement",more:[["How it should feel", "Close to Crimson Desert: grounded, but quick to start, stop and turn. On stairs he moves like on a smooth ramp."], ["How we make it", "We start from Unreal's normal template and free Mixamo animations. Epic's own movement animations can't be used with AI."], ["What can be hard", "Making the animations flow into each other. We have to play it and say what feels wrong."]],
+{name:"Movement",more:[["How it should feel", "Heavy, slow and realistic. On stairs he moves like on a smooth ramp."], ["How we make it", "We start from Unreal's normal template and free Mixamo animations. Epic's own movement animations can't be used with AI."], ["What can be hard", "Making the animations flow into each other. We have to play it and say what feels wrong."]],
 ai:[4,8],you:[3,6],goal:"All of it feels good to us.",steps:[
-["Walking and sprint","done",""],
+["Walking and sprint","you","Slower and heavier in Movement-7, because it felt too fast. It waits for a play test","pc","movement-7"],
 ["Stops and turns","done",""],
 ["Jumps","done",""],
 ["Stairs","done",""],
 ["Climbing and going over low walls","done","","","movement-4-video"],
-["Crouch walk","","It feels bad in Movement-4. The fix comes right after the village test"],
+["Crouch walk","you","New animations and a new crouch pose in Movement-7. It waits for a play test","pc","movement-7"],
 ]},
 {name:"One good fight",more:[["Keys", "Left mouse tap is a light hit and hold is a heavy hit. Right mouse blocks, and a well-timed block is a perfect block. Left Alt dodges."], ["How it should feel", "Quick khanjali slashes, with close stabs to finish an enemy."], ["How we make it", "We start from the fighting template that comes with Unreal. The enemy is a plain body for testing, not a creature from the game."], ["What can be hard", "We found no free khanjali animations. We start with Mixamo and change or make the rest."]],
 ai:[4,8],you:[3,6],goal:"A khanjali fight with one plain test enemy is fun for 5 minutes.",steps:[
-["Fighting with the khanjali","","The rules, the keys and the 3D model are ready","","khanjali"],
-["One plain test enemy that fights back","",""],
+["Fighting with the khanjali","you","First version in Fight-1. It waits for a play test","pc","fight-1"],
+["One plain test enemy that fights back","you","First version in Fight-1. It waits for a play test","pc","fight-1"],
 ["We play it for 5 minutes and it is fun","",""],
 ]},
 {name:"One beautiful corner",more:[["What we do", "We finish one small place completely, so we know how the whole valley can look and how fast it runs."], ["How we make it", "Free rocks, plants and ground from Megascans and Poly Haven."], ["What can be hard", "Beautiful light and 60 FPS at the same time."]],
 ai:[3,6],you:[1,2],goal:"A 100 x 100 m corner looks final and runs at 60 FPS.",steps:[
-["Test our character and the graphics in Epic's free medieval village","doing","","pc"],
+["Test our character and the graphics in Epic's free medieval village","done","It was only a test. We don't use the look of this village"],
 ["The corner looks final","",""],
 ["It runs at 60 FPS","",""],
 ]},
@@ -334,7 +340,7 @@ if(h||location.hash=="#vote")$("vote").scrollIntoView()}
 // See what is new. What was seen and checked stays in this browser only
 {const get=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const old=get("progress-seen"),SHOW=3;let checked=get("progress-checked");
-$("news").innerHTML=NEWS.map((n,i)=>`<div class="card" id="new-${n.id}"${i<SHOW?"":" hidden"}><div class="media">${isVideo(n)?`<video controls playsinline preload="none" poster="${n.poster}" aria-label="${n.alt}"><source src="${n.media}" type="video/mp4"></video>`:`<a href="${n.media}" target="_blank" rel="noopener"><img src="${n.media}" alt="${n.alt}" loading="lazy"></a>`}</div>
+$("news").innerHTML=NEWS.map((n,i)=>`<div class="card" id="new-${n.id}"${i<SHOW?"":" hidden"}>${n.media?`<div class="media">${isVideo(n)?`<video controls playsinline preload="none" poster="${n.poster}" aria-label="${n.alt}"><source src="${n.media}" type="video/mp4"></video>`:`<a href="${n.media}" target="_blank" rel="noopener"><img src="${n.media}" alt="${n.alt}" loading="lazy"></a>`}</div>`:""}
 <div><h3>${n.title}${old.includes(n.id)?"":" <mark>New</mark>"}</h3><small>Part ${n.part}, ${PARTS[n.part-1].name}. ${n.date}</small><p>${n.text}</p>${n.open?`<p>On the main PC, open <code>${n.open}</code></p>`:""}${n.check.length?`<h4>Please check</h4><ol>${n.check.map(c=>`<li>${c}</li>`).join("")}</ol><label><input type="checkbox" id="check-${n.id}" data-id="${n.id}"${checked.includes(n.id)?" checked":""}> I checked this</label>`:""}</div></div>`).join("");
 const count=()=>{const l=NEWS.filter(n=>n.check.length&&!checked.includes(n.id));$("tocheck").innerHTML=l.map(n=>`<li><a href="#new-${n.id}">${n.title}</a></li>`).join("")||"<li>Nothing right now</li>"};count();
 $("news").addEventListener("change",e=>{const id=e.target.dataset.id;checked=checked.filter(x=>x!=id);if(e.target.checked)checked.push(id);put("progress-checked",checked);count()});
