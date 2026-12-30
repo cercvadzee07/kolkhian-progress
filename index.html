@@ -4,7 +4,7 @@
 <meta name="description" content="How far we are with the demo of our game about Georgian mythology.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Kolkhian Games: demo progress"><meta property="og:description" content="How far we are with the demo of our game about Georgian mythology.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-29-2026-16851"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cercvadzee07.github.io/kolkhian-progress/"><meta property="og:image" content="https://cercvadzee07.github.io/kolkhian-progress/preview.png?v=december-30-2026-78911"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e5202b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
@@ -58,14 +58,6 @@ mark{background:#e5202b;color:#fff;font-size:14px;font-weight:700;padding:2px 8p
 code{overflow-wrap:anywhere;font-size:14px;color:var(--soft)}
 .card label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;font-weight:700;cursor:pointer;width:max-content}.card input{width:22px;height:22px;accent-color:#e5202b;margin:0}
 #older{font:inherit;font-weight:700;color:var(--ink);background:#170c0e;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 18px;cursor:pointer}#older:hover{background:#5a121a}
-#who{display:block;font-weight:700;margin-top:14px}#who[hidden]{display:none}#who input,.poll textarea{font:inherit;color:var(--ink);background:#170c0e;border:1px solid #6b3a3d;border-radius:8px;padding:9px 12px;min-height:44px}#who input{margin-left:8px;width:200px}
-#voteerr:not(:empty){color:#ffb3ae;font-weight:700;margin-top:10px}.poll{padding:22px 0;border-top:1px solid var(--line)}.poll>p{color:var(--soft);margin-top:4px}
-.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px;margin-top:16px}.option h4{font-size:19px;margin:12px 0 2px}.option p{color:var(--soft)}
-.pic{display:block;position:relative}.pic img{display:block;width:100%;height:auto;aspect-ratio:960/1090;border-radius:8px}.pic span{position:absolute;left:0;bottom:50.500%;background:#0b0708d9;color:#fff;font-size:14px;padding:3px 9px}.pic span+span{bottom:0;border-radius:0 0 0 8px}
-.poll button,.go{font:inherit;font-weight:700;color:#fff;background:#8a0d17;border:0;border-radius:8px;min-height:44px;padding:8px 22px;margin-top:10px;cursor:pointer}.poll button:hover,.go:hover{background:#b3131f}.poll button[aria-pressed=true]{background:#fff3ea;color:#5a0a11}.poll button:disabled{opacity:.6}.poll .quiet{background:none;color:var(--soft);text-decoration:underline;padding:8px 12px}
-.go{display:inline-block;text-decoration:none}.names{display:inline-block;margin:10px 0 0 12px}.poll .result:not(:empty){color:var(--ink);font-weight:700;margin-top:18px}
-.ideas li{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.ideas:not(:empty){margin-top:20px}.poll form{margin-top:20px;display:grid;gap:6px;justify-items:start;max-width:620px}.poll form label{font-weight:700}.poll textarea{width:100%;resize:vertical}.poll form button{margin-top:4px}
-.poll .credit{font-size:14px;margin-top:20px;max-width:none}
 .see{display:inline-block;margin:0 0 6px 40px;padding:4px 0}
 footer{border-top:1px solid var(--line);color:var(--soft)}footer p+p{margin-top:8px}
 .title{pointer-events:none}.fz{overflow:hidden}
@@ -126,7 +118,6 @@ article{scroll-margin-top:12px}article.hit{background:var(--now);box-shadow:0 0 
 <div class="next"><div><h3>Working on now</h3><ul id="doing"></ul></div><div><h3>Our turn</h3><ul id="you"></ul></div><div><h3>New to check</h3><ul id="tocheck"></ul></div></div>
 </div></header>
 <main>
-<section id="vote"><h2>Vote</h2><p id="votesay"></p><label id="who" hidden>Your name <input id="votename" maxlength="30" autocomplete="nickname"></label><p id="voteerr" role="alert"></p><div id="polls"></div></section>
 <section id="new"><h2>See what is new</h2><p>The newest is first. Look at it, then write what you find in our Discord. Each browser remembers its own marks, so the other person does not see yours.</p><div id="news"></div><button type="button" id="older" hidden>Show older</button></section>
 <section><h2>To the first playable version</h2><p>These three parts come first. Click the name of a part to read more about it.</p><div id="a"></div></section>
 <section><h2>To the full demo</h2><p>We build in this order. The next part starts only when the one before it works.</p><div id="b"></div></section>
@@ -138,36 +129,26 @@ article{scroll-margin-top:12px}article.hit{background:var(--now);box-shadow:0 0 
 const LINKS={};
 // Work that is not a step of a part, shown under "Working on now". Empty the list when it is finished.
 const NOW=[];
-/* VOTES, newest first. To ask something new, add a poll here and put its pictures in media/. Set open to false when it is decided.
-   Never change the id of a poll or an option: votes are saved with it. Votes and ideas are kept in Firebase (rules: website/firestore.rules).
-   Only a person who opened the private vote link can read or write them. */
-const VOTE={project:"",api:"https://firestore.googleapis.com/v1",site:"https://cercvadzee07.github.io/kolkhian-progress/",
-key:""};
-const POLLS=[
-{id:"georgian-look",open:true,title:"Which mood should our mountains have?",text:"The top pictures are real photos from Georgia. The bottom pictures are only references from Unreal, not our game.",options:[
-{id:"green-summer-day",name:"Green summer day",text:"Soft daylight, green slopes, flowers and rivers. Snow only on the peaks.",img:"media/g1-green-summer-day.jpg",top:"Real photo: Ushguli, Svaneti",bottom:"Unreal reference, not our game"},
-{id:"golden-evening",name:"Golden evening",text:"Low warm sun, soft haze, stone towers against the sky. Suggested by Claude.",img:"media/g2-golden-evening.jpg",top:"Real photo: Mestia, Svaneti",bottom:"Unreal reference, not our game"},
-{id:"storm-and-fog",name:"Storm and fog",text:"Dark clouds, fog between the trees, wet rock. Dangerous mountains.",img:"media/g3-storm-and-fog.jpg",top:"Real photo: Gergeti, Kazbegi",bottom:"Unreal reference, not our game"}],
-credit:`Photos from Wikimedia Commons, all cropped: 1 Arian Zwegers, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. 2 Dmytro Balkhovitin, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. 3 Peter from Bern, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Unreal scenes from Fab, not our game: 1 "Ultimate Realistic Nature Pack" by Lixun Dai. 2 "Viking Village" by HKhalife. 3 "NEW WORLD 01" by Pierre Bleue.`},
-];
 /* NEW THINGS TO SEE, newest first. To add one, put its file in media/ and add a card here (a card also works without media).
    media: .mp4 (H.264, with poster: a .jpg) or a .jpg. check: questions for the owners, leave empty if there is nothing to check.
    open: the file on the main PC, only on the private page (build.py removes it). Never change an id: browsers remember what was checked. */
 const NEWS=[
-{id:"fight-1",part:3,date:"December 29, 2026",title:"Fight-1: the first khanjali fight",
-text:"A fight against one plain test enemy. He blocks, hits back and can kill you. Left mouse: tap for a quick hit, hold for a strong hit. Right mouse: block, and just before his hit it is a perfect block. Left Alt: dodge. F: kick, when he blocks. R: start again. When he turns red, dodge, because a block does not help. The finishing move, axe, bow and healing are not in it.",
-check:["Do the hits, the block and the dodge feel good?","Is the enemy too easy or too hard?","Do the sounds fit?"]},
-{id:"movement-7",part:2,date:"December 29, 2026",title:"Movement-7: slower and heavier",
-text:"He moves slower and heavier, and stands in a new pose when he crouches. The young blacksmith is the player for now. He is only a stand-in, not our main character. Play this one before Fight-1.",
-check:["Are the walk and sprint heavy enough, or now too slow?","Do the crouch pose and crouch walk look right?"]},
+{id:"movement-10",part:2,date:"December 30, 2026",title:"Movement-10: jumps from wall to wall",media:"media/movement-10.mp4",poster:"media/movement-10.jpg",alt:"Video of the player hanging on walls and jumping to other walls and ledges in a gray test level",
+text:"While he hangs on an edge: Space with A or D jumps to the next edge on that side. Space climbs up, or jumps to the ledge above. Space with S jumps to the wall behind him. S goes down to a lower ledge or lets go. C always lets go. This version also has the slower, heavier walk, the new crouch pose, a new stop after sprinting, and no shake while he hangs. He can't jump around corners yet. The walls are about 40 m to the right of the start.",
+check:["Are the wall jumps too fast, too slow or right?","Does the stop after a sprint look natural?","Are the walk and sprint heavy enough, or now too slow?","Do the crouch pose and crouch walk look right?"]},
+{id:"look-chosen",part:4,date:"December 30, 2026",title:"The look is chosen: green summer day",media:"media/g1-green-summer-day.jpg",alt:"A real photo of a green valley with stone towers and snowy peaks above, and an Unreal picture of a green valley with a river below",
+text:'Georgian mountains with soft daylight, green slopes, flowers and rivers. Snow only on the peaks. Top: a real photo of Ushguli in Svaneti. Bottom: only a reference from Unreal, not our game. Photo: Arian Zwegers, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped, from Wikimedia Commons. Unreal scene: "Ultimate Realistic Nature Pack" by Lixun Dai, from Fab.',check:[]},
+{id:"fight-2",part:3,date:"December 30, 2026",title:"Fight-2: the khanjali fight",media:"media/fight-1.jpg",alt:"Four pictures of the player with a khanjali fighting a plain gray test enemy, who turns red in one of them",
+text:"Work on the fight is paused, but this version can be tried. The third hit now uses the khanjali. The pictures are from Fight-1. Left mouse: tap for a quick hit, hold for a strong hit. Right mouse: block, and just before his hit it is a perfect block. Left Alt: dodge. F: kick, when he blocks. R: start again. When he turns red, dodge, because a block does not help.",
+check:[]},
 {id:"movement-4-video",part:2,date:"December 29, 2026",title:"Video of Movement-4",media:"media/movement-4.mp4",poster:"media/movement-4.jpg",alt:"Video of the test character: running, jumping, stairs, a low wall, climbing, a high fall and a low tunnel",
-text:"47 seconds, no sound: running, jumping, stairs, a low wall, climbing, a high fall and the low tunnel. On a thick block he now pulls himself up in front of it. Before, his body went inside the block. The play test says everything feels good, only the crouch walk is bad. Movement-7 has a new one.",
-check:["Does anything else look wrong, apart from the crouch walk?"]},
+text:"47 seconds, no sound: running, jumping, stairs, a low wall, climbing, a high fall and the low tunnel. On a thick block he now pulls himself up in front of it. Before, his body went inside the block. The play test says everything feels good, only the crouch walk is bad. Movement-10 has a new one.",
+check:[]},
 {id:"khanjali",part:3,date:"December 29, 2026",title:"The khanjali 3D model",media:"media/khanjali.jpg",alt:"Pictures of the khanjali and its sheath from several sides",
-text:"The dagger and its sheath are finished and approved. The dagger is now in the first fight, Fight-1.",check:[]},
+text:"The dagger and its sheath are finished and approved. The dagger is now in the test fight.",check:[]},
 ];
 
-const UPDATED="December 29, 2026";
+const UPDATED="December 30, 2026";
 const PARTS=[
 {name:"Do these first",more:[["What we do", "We set up the main PC, make the empty Unreal project and test the two things that can stop us later: bringing a body from Blender, and the FPS."], ["Why it is first", "Each of these saves work later. The FPS test shows how much detail we can use before we build anything big."], ["What can be hard", "Unreal's best light is heavy for an RTX 4060, so we measure it early."]],
 ai:[1,2],you:[.5,.5],goal:"An empty test level runs as a game file on the main PC.",steps:[
@@ -181,23 +162,24 @@ ai:[1,2],you:[.5,.5],goal:"An empty test level runs as a game file on the main P
 ]},
 {name:"Movement",more:[["How it should feel", "Heavy, slow and realistic. On stairs he moves like on a smooth ramp."], ["How we make it", "We start from Unreal's normal template and free Mixamo animations. Epic's own movement animations can't be used with AI."], ["What can be hard", "Making the animations flow into each other. We have to play it and say what feels wrong."]],
 ai:[4,8],you:[3,6],goal:"All of it feels good to us.",steps:[
-["Walking and sprint","you","Slower and heavier in Movement-7, because it felt too fast. It waits for a play test","pc","movement-7"],
-["Stops and turns","done",""],
+["Walking and sprint","you","Slower and heavier now, because it felt too fast. Movement-10 waits for a play test","pc","movement-10"],
+["Stops and turns","you","He turned sideways when he stopped after a sprint. The new stop waits for a play test","pc","movement-10"],
 ["Jumps","done",""],
 ["Stairs","done",""],
-["Climbing and going over low walls","done","","","movement-4-video"],
-["Crouch walk","you","New animations and a new crouch pose in Movement-7. It waits for a play test","pc","movement-7"],
+["Climbing and going over low walls","done","The shake while he hangs is fixed","","movement-4-video"],
+["Jumps from wall to wall","you","New. It waits for a play test","pc","movement-10"],
+["Crouch walk","you","New animations and a new crouch pose. They wait for a play test","pc","movement-10"],
 ]},
-{name:"One good fight",more:[["Keys", "Left mouse tap is a light hit and hold is a heavy hit. Right mouse blocks, and a well-timed block is a perfect block. Left Alt dodges."], ["How it should feel", "Quick khanjali slashes, with close stabs to finish an enemy."], ["How we make it", "We start from the fighting template that comes with Unreal. The enemy is a plain body for testing, not a creature from the game."], ["What can be hard", "We found no free khanjali animations. We start with Mixamo and change or make the rest."]],
+{name:"One good fight",more:[["Keys", "Left mouse tap is a light hit and hold is a heavy hit. Right mouse blocks, and a well-timed block is a perfect block. Left Alt dodges."], ["How it should feel", "Quick khanjali slashes, with close stabs to finish an enemy."], ["How we make it", "We start from the fighting template that comes with Unreal. The enemy is a plain body for testing, not a creature from the game."], ["What can be hard", "We found no free khanjali animations. So we want to make the khanjali moves from our own videos."]],
 ai:[4,8],you:[3,6],goal:"A khanjali fight with one plain test enemy is fun for 5 minutes.",steps:[
-["Fighting with the khanjali","you","First version in Fight-1. It waits for a play test","pc","fight-1"],
-["One plain test enemy that fights back","you","First version in Fight-1. It waits for a play test","pc","fight-1"],
+["Fighting with the khanjali","","Paused. A first version is ready to try. The khanjali moves will be made from our own videos","","fight-2"],
+["One plain test enemy that fights back","","Paused. A first version is ready to try","","fight-2"],
 ["We play it for 5 minutes and it is fun","",""],
 ]},
 {name:"One beautiful corner",more:[["What we do", "We finish one small place completely, so we know how the whole valley can look and how fast it runs."], ["How we make it", "Free rocks, plants and ground from Megascans and Poly Haven."], ["What can be hard", "Beautiful light and 60 FPS at the same time."]],
 ai:[3,6],you:[1,2],goal:"A 100 x 100 m corner looks final and runs at 60 FPS.",steps:[
 ["Test our character and the graphics in Epic's free medieval village","done","It was only a test. We don't use the look of this village"],
-["The corner looks final","",""],
+["The corner looks final","","The look is chosen: a green summer day in the Georgian mountains","","look-chosen"],
 ["It runs at 60 FPS","",""],
 ]},
 {name:"All fighting",more:[["Keys", "1, 2 and 3 change the weapon, F kicks and E does a finishing move."], ["How it should feel", "Weak enemies come in groups and are fast and flashy. Bosses are slow and brutal."], ["What can be hard", "Weapon animations. If time is short, the bow and extra finishing moves can wait until after the demo."]],
@@ -235,6 +217,7 @@ ai:[5,10],you:[4,8],goal:"A friend plays from the menu to the end without help."
 ];
 // Newest first. Add a line when a step is done.
 const LOG=[
+["December 30, 2026","The look of the mountains is chosen: green summer day."],
 ["December 29, 2026","Walking, sprint, stops, turns, jumps, stairs and climbing feel good in the play test of Movement-4."],
 ["December 29, 2026","The khanjali 3D model is made and approved. It is not in the game yet."],
 ["December 29, 2026","Part 1 is finished: the first game file opens on the main PC, and the FPS is measured."],
@@ -257,7 +240,7 @@ const show=(n,num,bar)=>{$(num).textContent=n+"%";$(bar).firstChild.style.width=
 show(total(PARTS.slice(0,PLAYABLE)),"pp","pb");show(total(PARTS),"dp","db");
 $("date").textContent="Last updated "+UPDATED;
 const all=PARTS.flatMap(p=>p.steps),list=st=>all.filter(s=>s[1]==st).map(s=>`<li>${LINKS[s[3]]?`<a href="${LINKS[s[3]]}" target="_blank" rel="noopener">${s[0]}</a>`:s[0]}</li>`).join("")||"<li>Nothing right now</li>";
-$("doing").innerHTML=NOW.length?NOW.map(t=>`<li>${t}</li>`).join("")+(all.some(s=>s[1]=="doing")?list("doing"):""):list("doing");const openVotes=POLLS.filter(p=>p.open);$("you").innerHTML=openVotes.map(p=>`<li><a href="#vote">Vote: ${p.title}</a></li>`).join("")+(openVotes.length&&!all.some(s=>s[1]=="you")?"":list("you"));
+$("doing").innerHTML=NOW.length?NOW.map(t=>`<li>${t}</li>`).join("")+(all.some(s=>s[1]=="doing")?list("doing"):""):list("doing");$("you").innerHTML=list("you");
 const icon={done:'<circle cx="11" cy="11" r="9"/><path d="M6.5 11.5l3 3 6-7"/>',doing:'<circle cx="11" cy="11" r="9"/><path d="M11 2a9 9 0 0 1 0 18z" fill="currentColor"/>',you:'<circle cx="11" cy="11" r="9"/><path d="M11 6v6M11 15v1.5"/>',"":'<circle cx="11" cy="11" r="9"/>'};
 const word={done:"Done",doing:"Working on it now",you:"Our turn","":"Not started"};
 const isVideo=n=>/\.(mp4|webm)$/.test(n.media);
@@ -304,39 +287,6 @@ s.addEventListener("click",go);s.addEventListener("keydown",e=>{if(e.key=="Enter
 }
 const rows=PARTS.map(row);$("a").innerHTML=rows.slice(0,PLAYABLE).join("");$("b").innerHTML=rows.slice(PLAYABLE).join("");
 $("log").innerHTML=LOG.map(([d,t])=>`<li><span>${d}</span>${t}</li>`).join("");
-// Votes and ideas. The page works without them: strangers only see the pictures
-{const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),mem={},get=k=>{try{return localStorage.getItem(k)??mem[k]??""}catch{return mem[k]||""}},put=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,v)}catch{}};
-const site=!VOTE.key; // the private page can't reach the votes, so it links to the website
-const h=location.hash.match(/^#vote-([0-9a-f]{32})$/);
-if(site&&h){put("vote-key",h[1]);history.replaceState(null,"","#vote")}
-const key=site?get("vote-key"):"",ready=!!VOTE.project,team=site&&ready&&!!key;
-const me=()=>$("votename").value.trim(),slug=n=>n.toLowerCase().replace(/[\s/.]+/g,"-"),err=t=>$("voteerr").textContent=t;
-let items=[];
-$("votesay").innerHTML=!ready?"The vote opens soon. Until then, write your choice in our Discord.":!site?`<a class="go" href="${VOTE.site}#vote-${VOTE.key}" target="_blank" rel="noopener">Vote on the website</a>`:team?"No account needed: write your name and choose one. You can change your vote at any time. Everyone with the vote link sees all votes and ideas.":"To vote or write, open the vote link from our Discord once on this device. You do not need an account.";
-$("polls").innerHTML=POLLS.map(p=>`<div class="poll" id="poll-${p.id}"><h3>${p.title}</h3><p>${p.text}</p><div class="options">${p.options.map((o,i)=>`<div class="option"><a class="pic" href="${o.img}" target="_blank" rel="noopener"><img src="${o.img}" alt="${o.name}: a real photo above, an Unreal reference below" loading="lazy"><span>${o.top}</span><span>${o.bottom}</span></a><h4>${i+1}. ${o.name}</h4><p>${o.text}</p><div data-vote="${o.id}"></div></div>`).join("")}</div>
-<p class="result" role="status"></p><ul class="ideas"></ul>${team&&p.open?`<form><label for="idea-${p.id}">Add your own idea or a comment</label><textarea id="idea-${p.id}" maxlength="500" rows="2"></textarea><button type="submit">Add</button></form>`:""}<p class="credit">${p.credit}</p></div>`).join("");
-if(team){$("who").hidden=false;$("votename").value=get("vote-name");$("votename").addEventListener("input",()=>{put("vote-name",me());err("");draw()})}
-const url=id=>`${VOTE.api}/projects/${VOTE.project}/databases/(default)/documents/rooms/${key}/items${id?"/"+encodeURIComponent(id):""}`;
-const call=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw r.status;return r.json()};
-const said=e=>err(e===403?"This vote link does not work any more. Ask for the newest one.":"The votes did not load or save. Check the internet and try again.");
-const fill=(el,t)=>{if(el.was!==t){el.was=t;el.innerHTML=t}}; // redraw only what changed, so a press is never lost
-const draw=()=>POLLS.forEach(p=>{const box=$("poll-"+p.id),mine=slug(me()),of=items.filter(x=>x.poll==p.id),votes=of.filter(x=>x.choice),ideas=of.filter(x=>x.text).sort((a,b)=>a.at<b.at?-1:1);
-const btn=(id,name)=>{const v=votes.filter(x=>x.choice==id),on=v.some(x=>slug(x.name)==mine);return (team&&p.open?`<button type="button" data-choice="${esc(id)}" aria-pressed="${on}" aria-label="Vote for ${esc(name)}">${on?"Your vote":"Vote"}</button>`:"")+(v.length?`<span class="names">${v.length} ${v.length==1?"vote":"votes"}: ${v.map(x=>esc(x.name)).join(", ")}</span>`:"")};
-box.querySelectorAll("[data-vote]").forEach(d=>fill(d,btn(d.dataset.vote,p.options.find(o=>o.id==d.dataset.vote).name)));
-fill(box.querySelector(".ideas"),ideas.map(x=>`<li><div><b>${esc(x.name)}</b> ${esc(x.text)}</div><div>${btn(x.id,"this idea")}${team&&p.open&&slug(x.name)==mine?`<button type="button" class="quiet" data-delete="${esc(x.id)}">Delete</button>`:""}</div></li>`).join(""));
-const same=votes.length>1&&votes.every(x=>x.choice==votes[0].choice);
-box.querySelector(".result").textContent=same?`All ${votes.length} votes are for the same one: ${p.options.find(o=>o.id==votes[0].choice)?.name||ideas.find(x=>x.id==votes[0].choice)?.text||"an idea"}.`:""});
-const load=async()=>{let all=[],t="";do{const d=await call(url()+"?pageSize=300"+(t?"&pageToken="+encodeURIComponent(t):""));(d.documents||[]).forEach(x=>{const o={id:decodeURIComponent(x.name.split("/").pop())};for(const k in x.fields)o[k]=x.fields[k].stringValue||"";all.push(o)});t=d.nextPageToken}while(t);items=all;draw()};
-const save=async(id,o)=>{const f={};for(const k in o)f[k]={stringValue:o[k]};await call(url(id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:f})})};
-const act=async(b,fn)=>{if(!me()){err("Write your name first.");$("votename").focus();return false}put("vote-name",me());b.disabled=true;err("");try{await fn();await load();return true}catch(e){said(e);return false}finally{b.disabled=false}};
-draw();
-if(team){load().catch(said);
-$("polls").addEventListener("click",e=>{const b=e.target.closest("button[data-choice],button[data-delete]");if(!b)return;const p=b.closest(".poll").id.slice(5);
-act(b,()=>b.dataset.delete?call(url(b.dataset.delete),{method:"DELETE"}):save(`v.${p}.${slug(me())}`,{poll:p,name:me(),choice:b.dataset.choice,at:new Date().toISOString()}))});
-$("polls").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,t=f.querySelector("textarea"),p=f.closest(".poll").id.slice(5);if(!t.value.trim())return;
-if(await act(f.querySelector("button"),()=>save(`i.${p}.${Date.now().toString(36)}${Math.random().toString(36).slice(2,8)}`,{poll:p,name:me(),text:t.value.trim(),at:new Date().toISOString()})))t.value=""});
-setInterval(()=>{if(!document.hidden)load().catch(()=>{})},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load().catch(()=>{})})}
-if(h||location.hash=="#vote")$("vote").scrollIntoView()}
 // See what is new. What was seen and checked stays in this browser only
 {const get=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const old=get("progress-seen"),SHOW=3;let checked=get("progress-checked");
